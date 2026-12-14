@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#08111f">
+  <title>SentaX • Battle Lobby</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <main id="lobby">
+    <header class="topbar">
+      <div class="profile">
+        <div class="avatar">SX</div>
+        <div><b>SENTAX</b><small>ONLINE WARRIOR</small></div>
+      </div>
+      <div class="wallet">
+        <span class="currency coin">◉ <b>29,980</b></span>
+        <span class="currency gem">◆ <b>29,980</b></span>
+        <span class="currency ticket">▣</span>
+        <button class="icon-btn" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <nav class="side-menu">
+      <button class="active" data-label="CHARACTER"><span>◈</span> CHARACTER</button>
+      <button data-label="VAULT"><span>▣</span> VAULT</button>
+      <button data-label="WEAPON"><span>⌁</span> WEAPON <i>NEW</i></button>
+      <button data-label="SEASON"><span>✦</span> SEASON</button>
+    </nav>
+
+    <section class="hero-copy">
+      <span class="eyebrow">SEASON 09 · ALL-STAR</span>
+      <h1>OWN THE<br><em>BATTLEFIELD</em></h1>
+      <p>Squad up. Drop in. Become legend.</p>
+    </section>
+
+    <div class="bottom-left">
+      <span class="online-dot"></span>
+      <span>SERVER ONLINE</span>
+      <span class="divider"></span>
+      <span id="lobbyStatus">Ready for battle</span>
+    </div>
+
+    <section class="play-panel">
+      <div class="mode-card">
+        <div class="mode-icon">⚔</div>
+        <div><small>SELECTED MODE</small><b>TEAM DEATHMATCH</b><span>Bermuda · Remastered</span></div>
+        <span class="chevron">›</span>
+      </div>
+      <button id="startBtn" class="start-btn">START <span>➜</span></button>
+    </section>
+
+    <section id="joinPanel" class="join-panel hidden">
+      <button id="closeJoin" class="close-btn" aria-label="Close">×</button>
+      <div class="join-title">CREATE YOUR ROOM</div>
+      <p>Invite friends with your room code.</p>
+      <label for="playerName">PLAYER NAME</label>
+      <input id="playerName" maxlength="16" value="Player">
+      <label for="roomCode">ROOM CODE <small>(blank = create one)</small></label>
+      <input id="roomCode" maxlength="8" placeholder="e.g. FRIEND7">
+      <button id="joinBtn" class="join-btn">CREATE / JOIN ROOM</button>
+      <p id="status">Up to 12 players in this prototype.</p>
+    </section>
+  </main>
+
+  <div id="hud" class="hidden">
+    <div class="topbar game-topbar"><b>SENTAX</b><span>ROOM <strong id="roomLabel">-----</strong></span><span><strong id="players">1</strong>/12 PLAYERS</span><button id="leaveBtn">EXIT</button></div>
+    <div id="crosshair">＋</div>
+    <div id="joystick"><div id="stick"></div></div>
+    <div class="rightControls"><button id="aimBtn">AIM</button><button id="fireBtn">FIRE</button><button id="jumpBtn">JUMP</button><button id="weaponBtn">WEAPON</button></div>
+    <div class="hint">Drag right side to look • Left joystick to move</div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
